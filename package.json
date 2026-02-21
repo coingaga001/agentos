@@ -1,0 +1,36 @@
+{
+  "name": "@qiangwang/agentos",
+  "version": "0.1.0",
+  "description": "AgentOS CLI for project scaffolding and structural validation.",
+  "type": "module",
+  "bin": {
+    "agentos": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate:agentos": "node dist/cli.js validate",
+    "ci:check": "npm run typecheck && npm run build && npm run validate:agentos"
+  },
+  "keywords": [
+    "agent",
+    "cli",
+    "architecture",
+    "scaffold",
+    "validator"
+  ],
+  "author": "qiangwang",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.9.2"
+  }
+}
